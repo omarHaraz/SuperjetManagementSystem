@@ -1,0 +1,43 @@
+﻿@model SuperjetManagementSystem.Models.Bus
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<div class="container" style="margin-top: 100px;">
+    <div class="text-center mb-4">
+        <h2>Edit Bus Details</h2>
+    </div>
+
+    <form asp-action="Edit" method="post">
+
+        <input type="hidden" asp-for="BusId" />
+
+        <div class="form-group mb-3">
+            <label asp-for="BusModel">Bus Model</label>
+            <input asp-for="BusModel" class="form-control" />
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="LicensePlate">License Plate</label>
+            <input asp-for="LicensePlate" class="form-control" />
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="SeatCapacity">Seat Capacity</label>
+            <input asp-for="SeatCapacity" class="form-control" />
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="OperationalStatus">Operational Status</label>
+            <input asp-for="OperationalStatus" class="form-control" />
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="LastMaintenanceDate">Last Maintenance Date</label>
+            <input asp-for="LastMaintenanceDate" type="date" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+    </form>
+</div>

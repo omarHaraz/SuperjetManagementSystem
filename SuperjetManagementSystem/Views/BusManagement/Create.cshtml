@@ -1,0 +1,40 @@
+﻿@model SuperjetManagementSystem.Models.Bus;
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<div class="container" style="margin-top: 100px;">
+    <div class=" text-center mb-4">
+        <h2>Add New Bus</h2>
+    </div>
+
+    <form asp-action="Create" method="post">
+        <div class="form-group mb-3">
+            <label asp-for="BusModel"></label>
+            <input asp-for="BusModel" class="form-control" />
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="LicensePlate"></label>
+            <input asp-for="LicensePlate" class="form-control" />
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="SeatCapacity"></label>
+            <input asp-for="SeatCapacity" class="form-control" />
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="OperationalStatus"></label>
+            <input asp-for="OperationalStatus" class="form-control" />
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="LastMaintenanceDate"></label>
+            <input asp-for="LastMaintenanceDate" type="date" class="form-check-input" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Add New Bus</button>
+    </form>
+</div>
