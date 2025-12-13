@@ -1,10 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SuperjetManagementSystem.Data;
 using SuperjetManagementSystem.Models;
 
 namespace SuperjetManagementSystem.Controllers
 {
+    [Authorize]
     public class BusManagementController : Controller
     {
 
@@ -54,7 +56,7 @@ namespace SuperjetManagementSystem.Controllers
             return View(bus);
         }
 
-        public async Task<IActionResult> Delete(int id) // I renamed it to just 'Delete' for simplicity
+        public async Task<IActionResult> Delete(int id) 
         {
             var bus = await _context.Buses.FindAsync(id);
 

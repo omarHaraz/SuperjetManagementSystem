@@ -1,0 +1,87 @@
+﻿@model SuperjetManagementSystem.Models.Ticket
+
+@{
+    ViewData["Title"] = "Cancel Booking";
+}
+
+<div class="container" style="margin-top: 100px;">
+
+    <div class="text-center mb-4">
+        <h2 class="text-danger">Cancel Booking Confirmation</h2>
+        <p class="lead">Are you sure you want to cancel this ticket? This action cannot be undone.</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <div class="card shadow border-danger mb-4">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0">Ticket Details</h5>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-4">
+                            Ticket ID:
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Html.DisplayFor(model => model.TicketId)
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            Passenger:
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Html.DisplayFor(model => model.Passenger.FirstName) @Html.DisplayFor(model => model.Passenger.LastName)
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            Trip Route:
+                        </dt>
+                        <dd class="col-sm-8">
+                            @if (Model.Trip?.Route != null)
+                            {
+                                <span>@Model.Trip.Route.OriginCity to @Model.Trip.Route.DestinationCity</span>
+                            }
+                            else
+                            {
+                                <span>Route details unavailable</span>
+                            }
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            Final Price Paid:
+                        </dt>
+                        <dd class="col-sm-8 text-success fw-bold">
+                            @Html.DisplayFor(model => model.FinalPricePaid)
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            Purchase Date:
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Html.DisplayFor(model => model.PurchaseDate)
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            Current Status:
+                        </dt>
+                        <dd class="col-sm-8 text-warning fw-bold">
+                            @Html.DisplayFor(model => model.TicketStatus)
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="TicketId" />
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-danger btn-lg">
+                        <i class="bi bi-trash"></i> Confirm Cancellation
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">Back to Booking List</a>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>

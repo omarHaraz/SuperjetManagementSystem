@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SuperjetManagementSystem.Data;
 using SuperjetManagementSystem.Models;
@@ -7,6 +8,7 @@ using System.Runtime.InteropServices;
 
 namespace SuperjetManagementSystem.Controllers
 {
+    [Authorize]
     public class RoutsScheduleManagementController : Controller
     {
         private readonly MasterContext _context;
@@ -57,7 +59,7 @@ namespace SuperjetManagementSystem.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Delete(int id) // I renamed it to just 'Delete' for simplicity
+        public async Task<IActionResult> Delete(int id)
         {
             var busRoute = await _context.BusRoutes.FindAsync(id);
 

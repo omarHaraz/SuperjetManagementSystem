@@ -2,13 +2,15 @@
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using SuperjetManagementSystem.Models;
-using SuperjetManagementSystem.Data; // Import your Data namespace
+using SuperjetManagementSystem.Data; 
+using Microsoft.AspNetCore.Identity; 
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore; // <--- ADD THIS
 
 namespace SuperjetManagementSystem.Data;
 
 
 
-public partial class MasterContext : DbContext
+public partial class MasterContext : IdentityDbContext<IdentityUser>
 {
     public MasterContext()
     {
@@ -33,6 +35,7 @@ public partial class MasterContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        base.OnModelCreating(modelBuilder);
         modelBuilder.Entity<Bus>(entity =>
         {
             entity.HasKey(e => e.BusId).HasName("PK__Bus__6A0F6095A8957C3A");
